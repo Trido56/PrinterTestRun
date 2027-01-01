@@ -23,7 +23,7 @@ namespace PrinterTestRunSetup
             return SystemIcons.Application;
         }
 
-        public const string AppName = "Printer test run 1.0";
+        public const string AppName = "Printer test run 1.0.1";
 
         public static string DefaultAppDir
         {
@@ -55,13 +55,11 @@ namespace PrinterTestRunSetup
             return Path.Combine(dir, "Uninstall Printer test run.exe");
         }
 
-        public static string StartMenuDir
+        public static string DesktopDir
         {
             get
             {
-                return Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                    "Microsoft\\Windows\\Start Menu\\Programs\\Printer test run");
+                return Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
             }
         }
 
@@ -195,9 +193,8 @@ namespace PrinterTestRunSetup
             catch { }
             Thread.Sleep(250);
 
-            progress("\u0421\u043e\u0437\u0434\u0430\u043d\u0438\u0435 \u044f\u0440\u043b\u044b\u043a\u043e\u0432 \u0432 \u043c\u0435\u043d\u044e \u00ab\u041f\u0443\u0441\u043a\u00bb\u2026", 55);
-            Directory.CreateDirectory(StartMenuDir);
-            CreateShortcut(Path.Combine(StartMenuDir, AppName + ".lnk"), exe, dir);
+            progress("\u0421\u043e\u0437\u0434\u0430\u043d\u0438\u0435 \u044f\u0440\u043b\u044b\u043a\u0430 \u043d\u0430 \u0440\u0430\u0431\u043e\u0447\u0435\u043c \u0441\u0442\u043e\u043b\u0435\u2026", 55);
+            CreateShortcut(Path.Combine(DesktopDir, AppName + ".lnk"), exe, dir);
             Thread.Sleep(250);
 
             progress("\u0420\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044f \u0432 \u0441\u0438\u0441\u0442\u0435\u043c\u0435\u2026", 85);
@@ -210,8 +207,9 @@ namespace PrinterTestRunSetup
             using (RegistryKey k = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\PrinterTestRun"))
             {
                 k.SetValue("DisplayName", AppName);
+                k.SetValue("DisplayVersion", "1.0.1");
                 k.SetValue("DisplayIcon", exe);
-                k.SetValue("Publisher", AppName);
+                k.SetValue("Publisher", "Trido56");
                 k.SetValue("InstallLocation", dir);
                 k.SetValue("UninstallString", "\"" + uninstaller + "\" /uninstall");
                 k.SetValue("NoModify", 1, RegistryValueKind.DWord);
@@ -253,7 +251,7 @@ namespace PrinterTestRunSetup
             catch { }
             try { Registry.CurrentUser.DeleteSubKeyTree(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\PrinterTestRun", false); }
             catch { }
-            try { if (Directory.Exists(StartMenuDir)) Directory.Delete(StartMenuDir, true); }
+            try { string lnk = Path.Combine(DesktopDir, AppName + ".lnk"); if (File.Exists(lnk)) File.Delete(lnk); }
             catch { }
 
             TryDeleteDir(dir);
