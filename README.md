@@ -13,10 +13,7 @@ Inkjet printers often suffer from dried-out ink nozzles when left idle for too l
 - **Lightweight:** Minimal resource usage, no external dependencies.
 - **Multilingual:** Supports English, Russian, German, Spanish, French, Chinese, and Ukrainian.
 
-## Screenshots
 
-### Application Settings
-![Settings Interface](docs/settings.jpg)
 
 ### Installer
 ![Installer Interface](docs/setup.jpg)
@@ -35,11 +32,3 @@ Inkjet printers often suffer from dried-out ink nozzles when left idle for too l
 - **Гибкие настройки:** Возможность изменять интервал, формат бумаги (A4/A5) и качество печати.
 - **Легкость:** Минимум используемых ресурсов, работает без дополнительных библиотек.
 - **Многоязычность:** Интерфейс переведен на 7 языков, включая русский.
-
-## Скриншоты
-
-### Настройки программы
-![Настройки](docs/settings.jpg)
-
-### Установщик
-![Установщик](docs/setup.jpg)
