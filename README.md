@@ -15,8 +15,6 @@ Inkjet printers often suffer from dried-out ink nozzles when left idle for too l
 
 
 
-### Installer
-![Installer Interface](docs/setup.jpg)
 
 ---
 
