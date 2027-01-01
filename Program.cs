@@ -16,8 +16,8 @@ namespace PrinterTestRun
 {
     static class AppInfo
     {
-        public const string Name = "Printer test run";
-        public const string CurrentVersion = "1.0.1";
+        public const string Name = "Printer test run 1.0";
+        public const string CurrentVersion = "1.0";
         public const string RepoOwner = "Trido56";
         public const string RepoName = "PrinterTestRun";
         public const string DonateUrl = "https://www.donationalerts.com/r/trido";
